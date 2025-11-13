@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — Landing (Tailwind)</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config: custom colors & dark mode -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',   // main blue
+            secondary: '#64748B'  // gray
+          },
+          fontFamily: {
+            sans: ['Poppins', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom components using @apply (Tailwind CDN supports processing in a style tag) -->
+  <style type="text/tailwind">
+    @layer components {
+      /* 1) Button primary component */
+      .btn-primary {
+        @apply bg-primary text-white font-semibold rounded-lg py-2 px-4 inline-flex items-center justify-center shadow-sm transition transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary/40;
+      }
+      /* 2) Card component for features/testimonials/pricing */
+      .card {
+        @apply bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 transition hover:shadow-lg;
+      }
+      /* 3) Badge / popular */
+      .badge-popular {
+        @apply inline-block bg-primary/10 text-primary font-semibold text-xs px-3 py-1 rounded-full;
+      }
+
+      /* small helper */
+      .sr-only-focusable:focus {
+        @apply not-sr-only;
+      }
+    }
+  </style>
+
+  <style>
+    /* minimal extra styles */
+    html, body { height: 100%; }
+    body { font-family: Poppins, ui-sans-serif, system-ui; background-color: #f8fafc; }
+  </style>
+</head>
+<body class="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-900">
+
+<!-- Page container -->
+<div class="min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="bg-white dark:bg-gray-900 border-b dark:border-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- left: logo -->
+        <div class="flex items-center gap-4">
+          <a href="#" class="flex items-center gap-3">
+            <svg class="w-9 h-9 rounded-lg bg-primary/10 p-2 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M4 6h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <div>
+              <span class="text-lg font-semibold text-gray-900 dark:text-gray-100">ProdName</span>
+              <div class="text-xs text-secondary hidden sm:block">Modern SaaS UI</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- center: nav links (desktop) -->
+        <nav class="hidden md:flex md:items-center md:gap-6">
+          <a href="#" class="text-sm font-medium hover:text-primary">Home</a>
+
+          <!-- Solutions dropdown -->
+          <div class="relative group">
+            <button class="text-sm font-medium inline-flex items-center gap-2 hover:text-primary" aria-expanded="false">
+              Solutions
+              <svg class="w-4 h-4 transform group-hover:translate-y-0.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="absolute left-0 mt-3 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 opacity-0 group-hover:opacity-100 invisible group-hover:visible transform translate-y-1 transition-all">
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-700">Analytics</a>
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-700">Integrations</a>
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-700">Security</a>
+              <a href="#" class="block px-4 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-700">Enterprise</a>
+            </div>
+          </div>
+
+          <a href="#features" class="text-sm font-medium hover:text-primary">Features</a>
+          <a href="#pricing" class="text-sm font-medium hover:text-primary">Pricing</a>
+          <a href="#about" class="text-sm font-medium hover:text-primary">About</a>
+          <a href="#contact" class="text-sm font-medium hover:text-primary">Contact</a>
+        </nav>
+
+        <!-- right: actions -->
+        <div class="flex items-center gap-3">
+          <button id="dark-toggle" aria-label="Toggle dark mode" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+            <svg id="icon-sun" class="w-5 h-5 text-yellow-400 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5V2m0 20v-2.5M4.5 12H2m20 0h-2.5M5.636 5.636L4.222 4.222m15.556 15.556l-1.414-1.414M18.364 5.636l1.414-1.414M4.222 19.778l1.414-1.414" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <svg id="icon-moon" class="w-5 h-5 text-gray-600 dark:text-gray-300" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+
+          <a href="#" class="hidden sm:inline-block btn-primary">Get Started</a>
+
+          <!-- mobile menu button -->
+          <button id="mobile-toggle" class="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none" aria-label="Open menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-gray-100 dark:border-gray-800">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#" class="block text-base font-medium">Home</a>
+        <details class="group">
+          <summary class="flex items-center justify-between cursor-pointer">Solutions <span class="text-sm text-secondary group-open:rotate-180">▾</span></summary>
+          <div class="mt-2 pl-4 space-y-1">
+            <a href="#" class="block text-sm">Analytics</a>
+            <a href="#" class="block text-sm">Integrations</a>
+            <a href="#" class="block text-sm">Security</a>
+            <a href="#" class="block text-sm">Enterprise</a>
+          </div>
+        </details>
+        <a href="#features" class="block text-base">Features</a>
+        <a href="#pricing" class="block text-base">Pricing</a>
+        <a href="#about" class="block text-base">About</a>
+        <a href="#contact" class="block text-base">Contact</a>
+        <a href="#" class="block btn-primary text-center">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-12 lg:py-20">
+        <!-- content -->
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-sm badge-popular">New · Cloud Analytics</span>
+          <h1 class="mt-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-gray-900 dark:text-white">
+            Build insights faster. <span class="text-primary">Decisions simplified.</span>
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl">
+            ProdName helps teams track user behavior, monitor performance, and ship faster — all in one clean dashboard. Fast setup, intelligent defaults, and integrations that just work.
+          </p>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="#" class="btn-primary">Get Started</a>
+            <a href="#" class="inline-flex items-center justify-center border border-gray-200 dark:border-gray-700 rounded-lg py-2 px-4 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+              Live demo
+              <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <!-- small features inline -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">S</div>
+              <div>
+                <div class="text-sm font-semibold">Setup in minutes</div>
+                <div class="text-sm text-secondary">Lightweight SDK &amp; simple docs.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold">I</div>
+              <div>
+                <div class="text-sm font-semibold">Integrations</div>
+                <div class="text-sm text-secondary">Connect with tools you already use.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- image -->
+        <div class="lg:col-span-5">
+          <div class="relative">
+            <div class="absolute -inset-6 transform rotate-6 rounded-3xl bg-gradient-to-br from-primary/10 to-transparent blur-lg opacity-60"></div>
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c2b9b5a0c5f2a6e46d1b6cb5dfb1a3b" alt="Dashboard illustration" class="relative rounded-2xl shadow-xl w-full object-cover card">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-12 sm:py-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Everything your team needs</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">Tools, alerts, and dashboards to make product decisions with confidence.</p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- feature card -->
+        <div class="card">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold">Real-time analytics</h4>
+              <p class="mt-1 text-sm text-secondary">Fast ingestion and live charts.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hover:scale-[1.02]">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M12 3v18" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold">Custom dashboards</h4>
+              <p class="mt-1 text-sm text-secondary">Tailor metrics to your goals.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold">Secure & Compliant</h4>
+              <p class="mt-1 text-sm text-secondary">Enterprise-grade controls.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold">Easy integration</h4>
+              <p class="mt-1 text-sm text-secondary">SDKs & webhooks ready to go.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-12 sm:py-16 bg-gray-50 dark:bg-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h3 class="text-xl sm:text-2xl font-extrabold">Trusted by teams worldwide</h3>
+        <p class="mt-2 text-gray-600 dark:text-gray-300">Hear from a few of our customers.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Testimonial -->
+        <blockquote class="card">
+          <div class="flex items-center gap-3">
+            <img class="w-12 h-12 rounded-full object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=21b4fb54c2a6" alt="User photo - Maya">
+            <div>
+              <div class="font-semibold">Maya S.</div>
+              <div class="text-xs text-secondary">Head of Product, Acme</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-700 dark:text-gray-200">"ProdName helped our team reduce time-to-insight. The dashboards are clear and the alerts saved us dozens of hours."</p>
+          <div class="mt-3 flex items-center gap-1 text-yellow-400">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+        </blockquote>
+
+        <blockquote class="card">
+          <div class="flex items-center gap-3">
+            <img
+              class="w-12 h-12 rounded-full object-cover"
+              src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3"
+              alt="User photo - Arila"
+            />
+            <div>
+              <div class="font-semibold">Arila R.</div>
+              <div class="text-xs text-secondary">CTO, Nova</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-700 dark:text-gray-200">
+            "We integrated easily and the real-time charts are incredibly useful for our ops team."
+          </p>
+          <div class="mt-3 flex items-center gap-1 text-yellow-400">★ ★ ★ ★ ★</div>
+        </blockquote>
+
+        <blockquote class="card">
+          <div class="flex items-center gap-3">
+            <img
+              class="w-12 h-12 rounded-full object-cover"
+              src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3"
+              alt="User photo - Rina"
+            />
+            <div>
+              <div class="font-semibold">Rina L.</div>
+              <div class="text-xs text-secondary">Product Manager, Stellar</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-700 dark:text-gray-200">
+            "Fantastic UX and great support. Saved our team time every week."
+          </p>
+          <div class="mt-3 flex items-center gap-1 text-yellow-400">★ ★ ★ ★ ★</div>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-12 sm:py-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <h3 class="text-2xl sm:text-3xl font-extrabold">Simple pricing for teams of all sizes</h3>
+        <p class="mt-2 text-secondary">Pick a plan that fits your stage. Upgrade anytime.</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <!-- Basic -->
+        <div class="card ">
+          <div class="text-sm text-secondary">Basic</div>
+          <div class="mt-4">
+            <div class="text-3xl font-extrabold">$12<span class="text-sm font-medium text-secondary">/mo</span></div>
+            <p class="mt-2 text-sm text-secondary">For small projects and trials.</p>
+          </div>
+          <ul class="mt-6 space-y-2 text-left text-sm text-secondary">
+            <li>✓ 5 projects</li>
+            <li>✓ Basic analytics</li>
+            <li>✓ Email support</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#" class="btn-primary w-full">Get started</a>
+          </div>
+        </div>
+
+        <!-- Pro (Most Popular) -->
+        <div class="card relative transform scale-105 border-primary/20">
+          <div class="absolute -top-5">
+            <span class="badge-popular">Most Popular</span>
+          </div>
+          <div class="text-sm text-secondary">Pro</div>
+          <div class="mt-4">
+            <div class="text-3xl font-extrabold">$29<span class="text-sm font-medium text-secondary">/mo</span></div>
+            <p class="mt-2 text-sm text-secondary">For growing teams and startups.</p>
+          </div>
+          <ul class="mt-6 space-y-2 text-left text-sm text-secondary">
+            <li>✓ Unlimited projects</li>
+            <li>✓ Advanced analytics</li>
+            <li>✓ Priority support</li>
+            <li>✓ Single Sign-On</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#" class="btn-primary w-full">Choose Pro</a>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="card ">
+          <div class="text-sm text-secondary">Enterprise</div>
+          <div class="mt-4">
+            <div class="text-3xl font-extrabold">Custom</div>
+            <p class="mt-2 text-sm text-secondary">Scale with enterprise-grade features.</p>
+          </div>
+          <ul class="mt-6 space-y-2 text-left text-sm text-secondary">
+            <li>✓ Dedicated account</li>
+            <li>✓ Compliance & security</li>
+            <li>✓ 24/7 support</li>
+          </ul>
+          <div class="mt-6">
+            <a href="#" class="btn-primary w-full">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="mt-auto bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <a href="#" class="flex items-center gap-3">
+            <svg class="w-9 h-9 rounded-lg bg-primary/10 p-2 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M4 6h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <div>
+              <div class="font-semibold text-gray-900 dark:text-white">ProdName</div>
+              <div class="text-sm text-secondary">Insights & analytics</div>
+            </div>
+          </a>
+
+          <p class="mt-4 text-sm text-secondary max-w-xs">Make faster product decisions with a single analytics platform built for teams.</p>
+
+          <div class="mt-4 flex items-center gap-3">
+            <!-- social icons -->
+            <a href="#" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a4 4 0 00-4 4v3H8v4h3v7h4v-7h3l1-4h-4V6a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.92a8.08 8.08 0 01-2.357.646 4.14 4.14 0 001.82-2.27 8.25 8.25 0 01-2.606.996 4.123 4.123 0 00-7.03 3.755A11.69 11.69 0 013 4.87a4.09 4.09 0 001.275 5.498 4.07 4.07 0 01-1.865-.515v.05A4.12 4.12 0 004.1 14.6a4.12 4.12 0 01-1.859.07 4.13 4.13 0 003.85 2.86A8.27 8.27 0 012 19.54 11.68 11.68 0 008.29 21c7.547 0 11.675-6.253 11.675-11.674 0-.18-.004-.357-.012-.534A8.348 8.348 0 0022 5.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Products</h4>
+          <ul class="mt-3 space-y-2 text-sm text-secondary">
+            <li><a href="#" class="hover:text-primary">Dashboard</a></li>
+            <li><a href="#" class="hover:text-primary">Integrations</a></li>
+            <li><a href="#" class="hover:text-primary">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Company</h4>
+          <ul class="mt-3 space-y-2 text-sm text-secondary">
+            <li><a href="#" class="hover:text-primary">About</a></li>
+            <li><a href="#" class="hover:text-primary">Careers</a></li>
+            <li><a href="#" class="hover:text-primary">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold">Resources</h4>
+          <ul class="mt-3 space-y-2 text-sm text-secondary">
+            <li><a href="#" class="hover:text-primary">Docs</a></li>
+            <li><a href="#" class="hover:text-primary">Community</a></li>
+            <li><a href="#" class="hover:text-primary">Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-gray-100 dark:border-gray-800 pt-6 text-sm text-secondary">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center px-4 sm:px-6 lg:px-8">
+          <div>© <span id="year"></span> ProdName. All rights reserved.</div>
+          <div class="mt-3 md:mt-0">Made with ♥ — <a href="#" class="hover:text-primary">Contact us</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div> <!-- end page container -->
+
+<!-- Minimal scripts for mobile menu + dark mode + year -->
+<script>
+  // Mobile menu toggle
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  mobileToggle && mobileToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // Dark mode toggle (persist in localStorage)
+  const darkToggle = document.getElementById('dark-toggle');
+  const htmlEl = document.documentElement;
+  const iconSun = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+
+  function applyTheme(isDark) {
+    if (isDark) {
+      htmlEl.classList.add('dark');
+      iconSun.classList.remove('hidden');
+      iconMoon.classList.add('hidden');
+    } else {
+      htmlEl.classList.remove('dark');
+      iconSun.classList.add('hidden');
+      iconMoon.classList.remove('hidden');
+    }
+  }
+
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    applyTheme(saved === 'dark');
+  } else {
+    // system preference
+    applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  darkToggle && darkToggle.addEventListener('click', () => {
+    const isDark = htmlEl.classList.toggle('dark');
+    applyTheme(isDark);
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+
+  // Set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
